@@ -1,0 +1,33 @@
+{
+  "externalId": "load-test-example",
+  "defaults": {
+    "teamId": "team-1",
+    "statusUrl": "https://status.example.test",
+    "statusToken": "status-token",
+    "tags": {},
+    "env": { "BASE_URL": "https://staging.example.test" },
+    "sourceCode": { "kind": "gcs", "bucketName": "source", "bucketPrefix": "team-1/repo/", "globalsPrefix": "team-1/globals" }
+  },
+  "runs": [
+    {
+      "externalId": "checkout",
+      "externalWorkflowId": "workflow-checkout",
+      "platform": "web",
+      "runner": "node24WithPlaywright",
+      "runDataPathPrefix": "team-1/run-data/checkout",
+      "sourceCode": { "commitHash": "0000000", "kind": "gcs", "relativePath": "flows/checkout.js" },
+      "meta": { "fakeDurationMs": "5000", "fakeStatus": "passed" },
+      "ramp": { "to": 5, "overMinutes": 0.25, "holdForMinutes": 0.5 }
+    },
+    {
+      "externalId": "search",
+      "externalWorkflowId": "workflow-search",
+      "platform": "web",
+      "runner": "node24WithPlaywright",
+      "runDataPathPrefix": "team-1/run-data/search",
+      "sourceCode": { "commitHash": "0000000", "kind": "gcs", "relativePath": "flows/search.js" },
+      "meta": { "fakeDurationMs": "3000", "fakeStatus": "passed" },
+      "ramp": { "to": 10, "overMinutes": 0.5, "holdForMinutes": 0.25 }
+    }
+  ]
+}
