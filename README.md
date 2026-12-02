@@ -46,7 +46,7 @@ Cancelling `startLoadTest` cancels every profile, runner and run below it.
 
 | What fails | What happens |
 |---|---|
-| A run fails, is aborted, or its `startRun` workflow fails or is cancelled from outside | The runner counts it under its status and starts the next run. |
+| A run fails, is aborted, or its `startRun` workflow fails or is cancelled from outside | The runner counts it under its status and starts the next run. A `startRun` workflow that fails, is cancelled from outside, or returns no status is counted as `aborted`, because the stand-in `startRun` defines no failure types of its own. |
 | A runner workflow fails, is terminated or is cancelled from outside | The profile starts a replacement for it, so the number of runners stays at the target. The result reports how many runners were replaced in `runnersReplaced`. The runs counted by the runner that died are not in the totals. |
 | A runner has been replaced 5 times and its replacement fails too | The profile cancels its other runners, waits for them to finish cancelling, and fails with an error of type `InfrastructureError`. The limit of 5 replacements applies to each runner over the whole load test and never resets, so a profile of 50 runners can start at most 300 runner workflows. The profile waits before each replacement, starting at one second and doubling to 16 seconds. |
 | A profile fails | The other profiles carry on. `startLoadTest` still completes, and the result marks that run as `failed` with the reason. |
